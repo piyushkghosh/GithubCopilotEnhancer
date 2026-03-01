@@ -19,12 +19,15 @@ Copilot Kit supercharges GitHub Copilot by adding:
 
 ## ⚡ Quick Start
 
-### 1. Copy to your project
+### 1. Download to your project
+
+Run the following command in your terminal from your project's root directory:
 
 ```bash
-# Copy the .github folder to your project root
-cp -r copilot-kit/.github /path/to/your/project/
+curl -sL https://github.com/piyushkghosh/gc-enhancer/tarball/main | tar -xz --strip-components=1
 ```
+
+This single command downloads and extracts the `.github` folder, `ARCHITECTURE.md`, and `README.md` directly into your current directory without creating an extra parent folder.
 
 ### 2. Use agents in VS Code
 
