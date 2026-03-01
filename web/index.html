@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Copilot Enhancer — AI Agent Toolkit for GitHub Copilot</title>
+  <meta name="description"
+    content="Supercharge GitHub Copilot with 20 Specialist Agents, 36 Skills, 11 Prompt Files, and 20 Validation Scripts for VS Code." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #000000;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.50);
+      --btn-bg: rgba(255, 255, 255, 0.92);
+      --btn-hover: #ffffff;
+      --btn-text: #0a0a0a;
+      --accent: #1f6feb;
+      --accent2: #3fb950;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center,
+          rgba(31, 111, 235, 0.09) 0%,
+          transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 4rem clamp(2rem, 8vw, 8rem);
+      max-width: 740px;
+    }
+
+    /* ── Logo ── */
+    .logo {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Title ── */
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1.1rem;
+      background: linear-gradient(135deg, #ffffff 35%, rgba(255, 255, 255, 0.50) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Subtitle ── */
+    .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .subtitle .brand-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ── Animated counter ── */
+    .counter {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      min-height: 1.5rem;
+    }
+
+    .counter span.val {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--text);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* ── CTA Buttons ── */
+    .cta {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 2.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    /* ── Quick Install ── */
+    .install-section {
+      margin-top: 2.5rem;
+    }
+
+    .install-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .install-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      max-width: 480px;
+    }
+
+    .install-box code {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.85);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 4px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .copy-btn.copied {
+      color: #3fb950;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      main {
+        padding: 3rem 1.75rem;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      .install-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <!-- Logo: GitHub Copilot Enhancer gradient orbit -->
+    <svg class="logo" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg"
+      aria-label="GitHub Copilot Enhancer logo">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1f6feb" />
+          <stop offset="50%" stop-color="#58a6ff" />
+          <stop offset="100%" stop-color="#3fb950" />
+        </linearGradient>
+      </defs>
+      <circle cx="34" cy="34" r="26" stroke="url(#lg)" stroke-width="4.5" fill="none" stroke-dasharray="112 55"
+        stroke-linecap="round" />
+      <circle cx="34" cy="34" r="10" fill="url(#lg)" opacity="0.92" />
+      <circle cx="34" cy="8" r="4.5" fill="#58a6ff" />
+    </svg>
+
+    <!-- Title -->
+    <h1>GitHub Copilot Enhancer</h1>
+
+    <!-- Subtitle -->
+    <p class="subtitle">
+      AI Agent templates with Skills, Agents, and Prompt Files<br>
+      for&nbsp;<span class="brand-inline">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8" cy="8" r="6.5" stroke="#58a6ff" stroke-width="1.4" />
+          <circle cx="8" cy="8" r="2.8" fill="#58a6ff" />
+        </svg>
+        GitHub Copilot
+      </span>
+    </p>
+
+    <!-- Animated feature counter -->
+    <p class="counter" id="counter" aria-live="polite">
+      <span class="val" id="counter-text"></span><span class="cursor" aria-hidden="true"></span>
+    </p>
+
+    <!-- CTA buttons -->
+    <div class="cta">
+      <a href="https://github.com/piyushkghosh/GithubCopilotEnhancer" target="_blank" rel="noopener noreferrer"
+        class="btn btn-primary">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.113.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+        </svg>
+        GitHub
+      </a>
+      <a href="docs.html" class="btn btn-secondary">
+        Documentation
+      </a>
+    </div>
+
+    <!-- Quick Install -->
+    <div class="install-section">
+      <p class="install-label">Quick Install</p>
+      <div class="install-box">
+        <code id="install-cmd">npx degit piyushkghosh/GithubCopilotEnhancer/.github .github</code>
+        <button class="copy-btn" id="copy-btn" title="Copy to clipboard" aria-label="Copy install command">
+          <!-- Copy icon -->
+          <svg id="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+          </svg>
+          <!-- Checkmark icon (hidden) -->
+          <svg id="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // ── Typewriter counter ──
+    const phrases = ['20+ Agents', '36+ Skills', '11+ Prompt Files', '20+ Scripts'];
+    const el = document.getElementById('counter-text');
+    let pi = 0, ci = 0, del = false;
+
+    function tick() {
+      const cur = phrases[pi];
+      if (!del) {
+        el.textContent = cur.slice(0, ++ci);
+        if (ci === cur.length) { del = true; return setTimeout(tick, 1900); }
+        setTimeout(tick, 70);
+      } else {
+        el.textContent = cur.slice(0, --ci);
+        if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; return setTimeout(tick, 350); }
+        setTimeout(tick, 35);
+      }
+    }
+    setTimeout(tick, 600);
+
+    // ── Copy button ──
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      const cmd = document.getElementById('install-cmd').textContent;
+      navigator.clipboard.writeText(cmd).then(() => {
+        const btn = document.getElementById('copy-btn');
+        const copy = document.getElementById('icon-copy');
+        const check = document.getElementById('icon-check');
+        btn.classList.add('copied');
+        copy.style.display = 'none';
+        check.style.display = '';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          copy.style.display = '';
+          check.style.display = 'none';
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+
+</html>

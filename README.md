@@ -1,4 +1,4 @@
-# 🚀 Copilot Kit
+# 🚀 GitHub Copilot Enhancer
 
 > AI Agent Capability Expansion Toolkit for GitHub Copilot in VS Code
 
@@ -6,9 +6,9 @@
 
 ---
 
-## What is Copilot Kit?
+## What is GitHub Copilot Enhancer?
 
-Copilot Kit supercharges GitHub Copilot by adding:
+GitHub Copilot Enhancer supercharges GitHub Copilot by adding:
 
 - **Specialist Agents** — Role-based AI personas (frontend, backend, security, testing, etc.) that you invoke with `@agent-name` in Copilot Chat
 - **Skills** — Domain-specific knowledge modules auto-loaded by Copilot when relevant
@@ -17,19 +17,28 @@ Copilot Kit supercharges GitHub Copilot by adding:
 
 ---
 
-## ⚡ Quick Start
+## ⚡ Quick Install
 
-### 1. Download to your project
-
-Run the following command in your terminal from your project's root directory:
+Run this in any project directory:
 
 ```bash
-curl -sL https://github.com/piyushkghosh/gc-enhancer/tarball/main | tar -xz --strip-components=1
+npx degit piyushkghosh/GithubCopilotEnhancer/.github .github
 ```
 
-This single command downloads and extracts the `.github` folder, `ARCHITECTURE.md`, and `README.md` directly into your current directory without creating an extra parent folder.
+This downloads **only** the `.github/` folder. No npm account needed — just Node.js.
 
-### 2. Use agents in VS Code
+**Alternative (curl):**
+
+```bash
+curl -sL https://api.github.com/repos/piyushkghosh/GithubCopilotEnhancer/tarball/main \
+  | tar -xz --strip-components=2 --wildcards '*/copilot-kit/.github/*' -C .
+```
+
+---
+
+## 🚀 Usage
+
+### Use agents in VS Code
 
 Open Copilot Chat and type:
 
@@ -40,7 +49,7 @@ Open Copilot Chat and type:
 @debugger Fix the memory leak in the data processing pipeline
 ```
 
-### 3. Use prompt files
+### Use prompt files
 
 Prompt files are accessible in VS Code Copilot Chat. They provide structured workflows:
 
@@ -167,7 +176,7 @@ python .github/scripts/verify_all.py . --url http://localhost:3000
 
 ## 🔗 Credits
 
-Adapted from [Antigravity Kit](https://github.com) — the original AI agent toolkit for Gemini/Claude Code.
+Adapted from [Antigravity Kit](https://github.com/vudovn/antigravity-kit) — the original AI agent toolkit for Gemini/Claude Code.
 
 ---
 

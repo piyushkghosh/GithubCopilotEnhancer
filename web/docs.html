@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docs — GitHub Copilot Enhancer</title>
+    <meta name="description"
+        content="Documentation for GitHub Copilot Enhancer — 20 Specialist Agents, 36 Skills, 11 Prompt Files." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0d1117;
+            --sidebar-bg: #010409;
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #e6edf3;
+            --muted: rgba(230, 237, 243, 0.50);
+            --accent: #1f6feb;
+            --accent-light: #58a6ff;
+            --green: #3fb950;
+            --sidebar-w: 240px;
+            --topbar-h: 52px;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Topbar ── */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--topbar-h);
+            background: rgba(1, 4, 9, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .topbar-brand {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-right: 1.5rem;
+        }
+
+        .topbar-brand svg {
+            flex-shrink: 0;
+        }
+
+        .topbar-links {
+            display: flex;
+            gap: 0.25rem;
+            flex: 1;
+        }
+
+        .topbar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: color 0.15s, border-color 0.15s, background 0.15s;
+        }
+
+        .topbar-link:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--border);
+        }
+
+        /* ── Layout ── */
+        .layout {
+            display: flex;
+            margin-top: var(--topbar-h);
+            min-height: calc(100vh - var(--topbar-h));
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed;
+            top: var(--topbar-h);
+            left: 0;
+            width: var(--sidebar-w);
+            height: calc(100vh - var(--topbar-h));
+            overflow-y: auto;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+        }
+
+        .sidebar-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-group-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+            padding: 0 0.5rem;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 0.4rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.83rem;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.12s, background 0.12s;
+            margin-bottom: 2px;
+        }
+
+        .sidebar-link:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-link.active {
+            color: var(--text);
+            background: rgba(31, 111, 235, 0.18);
+        }
+
+        /* ── Content ── */
+        .content {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            padding: 3rem clamp(1.5rem, 4vw, 4rem);
+            max-width: 860px;
+        }
+
+        h2.page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .page-intro {
+            color: var(--accent-light);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 0.93rem;
+        }
+
+        /* ── Stat cards ── */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem 1rem;
+        }
+
+        .card-num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .card-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0.3rem 0 0.35rem;
+        }
+
+        .card-desc {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* ── Info boxes ── */
+        .info-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-box h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+
+        .info-box p {
+            margin: 0;
+            font-size: 0.83rem;
+        }
+
+        /* ── Install block ── */
+        .install-block {
+            background: rgba(1, 4, 9, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .install-block code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: #79c0ff;
+            flex: 1;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .copy-btn:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .copy-btn.copied {
+            color: var(--green);
+        }
+
+        /* ── Section divider ── */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2rem 0;
+        }
+
+        /* ── Nav arrows ── */
+        .page-nav {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-light);
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .nav-link:hover {
+            background: rgba(31, 111, 235, 0.12);
+            color: var(--text);
+        }
+
+        /* ── Footer ── */
+        footer {
+            margin-left: var(--sidebar-w);
+            border-top: 1px solid var(--border);
+            padding: 2rem clamp(1.5rem, 4vw, 4rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        footer .footer-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        footer .footer-links a {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        footer .footer-links a:hover {
+            color: var(--text);
+        }
+
+        /* ── Mobile sidebar toggle ── */
+        .sidebar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar-toggle {
+                display: flex;
+                align-items: center;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.25s ease;
+                z-index: 99;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .content {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+
+            footer {
+                margin-left: 0;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Topbar -->
+    <header class="topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+        </button>
+        <a href="index.html" class="topbar-brand">
+            <svg width="20" height="20" viewBox="0 0 68 68" fill="none">
+                <defs>
+                    <linearGradient id="tlg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#1f6feb" />
+                        <stop offset="100%" stop-color="#3fb950" />
+                    </linearGradient>
+                </defs>
+                <circle cx="34" cy="34" r="26" stroke="url(#tlg)" stroke-width="4.5" fill="none"
+                    stroke-dasharray="112 55" stroke-linecap="round" />
+                <circle cx="34" cy="34" r="10" fill="url(#tlg)" opacity="0.92" />
+                <circle cx="34" cy="8" r="4.5" fill="#58a6ff" />
+            </svg>
+            GitHub Copilot Enhancer
+        </a>
+        <nav class="topbar-links">
+            <a href="https://github.com/piyushkghosh/GithubCopilotEnhancer" target="_blank" rel="noopener" class="topbar-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.113.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                </svg>
+                GitHub
+            </a>
+        </nav>
+    </header>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-group">
+                <p class="sidebar-group-label">Getting Started</p>
+                <a href="#introduction" class="sidebar-link active">Introduction</a>
+                <a href="#installation" class="sidebar-link">Installation</a>
+            </div>
+            <div class="sidebar-group">
+                <p class="sidebar-group-label">Core Concepts</p>
+                <a href="#agents" class="sidebar-link">Agents</a>
+                <a href="#skills" class="sidebar-link">Skills</a>
+                <a href="#prompts" class="sidebar-link">Prompt Files</a>
+                <a href="#scripts" class="sidebar-link">Scripts</a>
+            </div>
+            <div class="sidebar-group">
+                <p class="sidebar-group-label">Guide</p>
+                <a href="#quick-start" class="sidebar-link">Quick Start</a>
+                <a href="#usage" class="sidebar-link">Using Agents</a>
+                <a href="#validation" class="sidebar-link">Validation Scripts</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <section id="introduction">
+                <h2 class="page-title">Documentation</h2>
+                <p class="page-intro">Welcome to the <strong>GitHub Copilot Enhancer</strong> documentation.</p>
+
+                <h3>What is GitHub Copilot Enhancer?</h3>
+                <p>
+                    GitHub Copilot Enhancer is a comprehensive toolkit of AI Agent templates with Skills, Agents, and
+                    Prompt Files
+                    designed to supercharge GitHub Copilot in VS Code. Whether you're an individual developer or part of
+                    a larger team,
+                    it helps you build better software faster.
+                </p>
+
+                <h3>What's Included</h3>
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-num">20+</div>
+                        <div class="card-label">Specialist Agents</div>
+                        <p class="card-desc">Domain experts for frontend, backend, security, testing, and more</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-num">36+</div>
+                        <div class="card-label">Domain Skills</div>
+                        <p class="card-desc">Knowledge modules for React, Next.js, testing, and more</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-num">11+</div>
+                        <div class="card-label">Prompt Files</div>
+                        <p class="card-desc">Reusable slash-command prompts for common dev tasks</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-num">20+</div>
+                        <div class="card-label">Scripts</div>
+                        <p class="card-desc">Validation, security, and quality automation scripts</p>
+                    </div>
+                </div>
+
+                <h3>How to Use These Docs</h3>
+                <p>The docs are organized into 3 main sections:</p>
+                <div class="info-box">
+                    <h4>Getting Started</h4>
+                    <p>Quick installation and setup guide to get you started</p>
+                </div>
+                <div class="info-box">
+                    <h4>Core Concepts</h4>
+                    <p>Learn about Agents, Skills, Prompt Files, and Scripts</p>
+                </div>
+                <div class="info-box">
+                    <h4>Guide</h4>
+                    <p>Usage patterns, tips, and validation workflows</p>
+                </div>
+            </section>
+
+            <hr />
+
+            <section id="installation">
+                <h3>Installation</h3>
+                <p>Run the following command in your project's root directory to install GitHub Copilot Enhancer:</p>
+
+                <div class="install-block">
+                    <code id="doc-install-cmd">npx degit piyushkghosh/GithubCopilotEnhancer/.github .github</code>
+                    <button class="copy-btn" id="doc-copy-btn" title="Copy" aria-label="Copy install command">
+                        <svg id="doc-icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" />
+                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                        </svg>
+                        <svg id="doc-icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            style="display:none">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <p>This downloads only the <code
+                        style="font-family:monospace;font-size:0.85em;color:#79c0ff">.github</code> folder into your
+                    project. No account or login needed — just Node.js.</p>
+    </div>
+    </section>
+
+    <hr />
+
+    <section id="agents">
+        <h3>Agents</h3>
+        <p>
+            Specialist AI personas for different development domains. Invoke with <code
+                style="font-family:monospace;font-size:0.85em;color:#79c0ff">@agent-name</code> in VS Code
+            Copilot Chat.
+        </p>
+        <div class="info-box">
+            <h4>@orchestrator</h4>
+            <p>Multi-agent coordination — delegates to the right specialist</p>
+        </div>
+        <div class="info-box">
+            <h4>@frontend-specialist</h4>
+            <p>React, Next.js, UI/UX design systems</p>
+        </div>
+        <div class="info-box">
+            <h4>@backend-specialist</h4>
+            <p>APIs, Node.js, server logic, authentication</p>
+        </div>
+        <div class="info-box">
+            <h4>@security-auditor</h4>
+            <p>OWASP vulnerability review and compliance</p>
+        </div>
+        <div class="info-box">
+            <h4>@debugger</h4>
+            <p>Root cause analysis and systematic debugging</p>
+        </div>
+        <p style="margin-top:0.5rem">…and 15 more agents covering database, mobile, DevOps, testing, SEO, and
+            more.</p>
+    </section>
+
+    <hr />
+
+    <section id="skills">
+        <h3>Skills</h3>
+        <p>
+            Modular knowledge domains loaded on-demand by Copilot when relevant to your conversation. No manual
+            selection needed — Copilot auto-detects the right skill.
+        </p>
+        <div class="info-box">
+            <h4>react-best-practices</h4>
+            <p>React &amp; Next.js performance patterns from Vercel Engineering (57 rules)</p>
+        </div>
+        <div class="info-box">
+            <h4>vulnerability-scanner</h4>
+            <p>OWASP 2025, supply chain security, attack surface mapping</p>
+        </div>
+        <div class="info-box">
+            <h4>clean-code</h4>
+            <p>Global coding standards — concise, self-documenting, no over-engineering</p>
+        </div>
+        <p style="margin-top:0.5rem">…and 33 more skills across frontend, backend, database, mobile, security,
+            and tooling.</p>
+    </section>
+
+    <hr />
+
+    <section id="quick-start">
+        <h3>Quick Start</h3>
+        <p>After installing, open Copilot Chat in VS Code and use any agent:</p>
+        <div class="install-block">
+            <code>@orchestrator Review and improve the authentication system</code>
+        </div>
+        <div class="install-block">
+            <code>@frontend-specialist Build a responsive dashboard with dark mode</code>
+        </div>
+        <div class="install-block">
+            <code>@debugger Fix the memory leak in the data processing pipeline</code>
+        </div>
+    </section>
+
+    <hr />
+
+    <section id="validation">
+        <h3>Validation Scripts</h3>
+        <p>Run automated quality checks from your terminal:</p>
+        <div class="install-block">
+            <code id="check-cmd">python .github/scripts/checklist.py .</code>
+            <button class="copy-btn" onclick="copyText(this, 'python .github/scripts/checklist.py .')" title="Copy">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+            </button>
+        </div>
+        <div class="install-block">
+            <code>python .github/scripts/verify_all.py . --url http://localhost:3000</code>
+            <button class="copy-btn"
+                onclick="copyText(this, 'python .github/scripts/verify_all.py . --url http://localhost:3000')"
+                title="Copy">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <div class="page-nav">
+        <a href="https://github.com/piyushkghosh/GithubCopilotEnhancer" target="_blank" rel="noopener" class="nav-link">
+            View on GitHub
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+            </svg>
+        </a>
+    </div>
+
+    </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 GitHub Copilot Enhancer. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="https://github.com/piyushkghosh/GithubCopilotEnhancer" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/vudovn/antigravity-kit" target="_blank" rel="noopener">Inspired by Antigravity
+                Kit</a>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile sidebar toggle
+        const toggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        if (toggle && sidebar) {
+            toggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+        }
+
+        // Active sidebar link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const links = document.querySelectorAll('.sidebar-link');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    links.forEach(l => l.classList.remove('active'));
+                    const match = document.querySelector(`.sidebar-link[href="#${e.target.id}"]`);
+                    if (match) match.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+
+        sections.forEach(s => observer.observe(s));
+
+        // Copy button (install block)
+        document.getElementById('doc-copy-btn')?.addEventListener('click', () => {
+            const cmd = document.getElementById('doc-install-cmd').textContent;
+            copyText(document.getElementById('doc-copy-btn'), cmd, true);
+        });
+
+        function copyText(btn, text, useIcons) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.classList.add('copied');
+                if (useIcons) {
+                    document.getElementById('doc-icon-copy').style.display = 'none';
+                    document.getElementById('doc-icon-check').style.display = '';
+                }
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    if (useIcons) {
+                        document.getElementById('doc-icon-copy').style.display = '';
+                        document.getElementById('doc-icon-check').style.display = 'none';
+                    }
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+
+</html>

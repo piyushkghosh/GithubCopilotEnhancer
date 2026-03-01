@@ -1,0 +1,35 @@
+{
+    "name": "@piyushkghosh/copilot-enhancer",
+    "version": "1.0.0",
+    "description": "CLI to install GitHub Copilot Enhancer — AI agent templates, skills, and prompt files for GitHub Copilot in VS Code",
+    "main": "index.js",
+    "bin": {
+        "copilot-enhancer": "./bin/cli.js"
+    },
+    "scripts": {
+        "test": "node bin/cli.js --help"
+    },
+    "keywords": [
+        "github-copilot",
+        "copilot",
+        "ai",
+        "agent",
+        "skills",
+        "templates",
+        "vscode"
+    ],
+    "author": "piyushkghosh",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/piyushkghosh/GithubCopilotEnhancer.git"
+    },
+    "homepage": "https://github.com/piyushkghosh/GithubCopilotEnhancer#readme",
+    "bugs": {
+        "url": "https://github.com/piyushkghosh/GithubCopilotEnhancer/issues"
+    },
+    "engines": {
+        "node": ">=16"
+    },
+    "dependencies": {}
+}
